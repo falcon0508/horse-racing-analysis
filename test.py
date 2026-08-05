@@ -1,7 +1,7 @@
 import pandas as pd
 import os
 
-def analyze_csv_to_file(file_path, output_file, max_unique_display=100):
+def analyze_csv_to_file(file_path, output_file, max_unique_display=10):
     df = pd.read_csv(file_path)
 
     with open(output_file, "w", encoding="utf-8") as f:
@@ -50,6 +50,6 @@ folder = "cleaned_data"
 os.makedirs("cleaned_analysis", exist_ok=True)
 
 for file in os.listdir(folder):
-    print(file)
+    print(f"Analyzing file: {file}")
     output_name = os.path.join("cleaned_analysis", f"{file[:-4]}_analysis.txt")
     analyze_csv_to_file(os.path.join(folder, file), output_name)
